@@ -68,6 +68,9 @@ https://github.com/neilwong2012/hp1136xqx-usb-print-server-driver/releases
 - 纸张：A4
 - 分辨率：600 dpi
 
+从 v1.0.4 起，构建时包含 OpenPrinting 上游的 `foo2xqx` JBIG `MX=0`
+修复。该修复解决 HP LaserJet Pro M1136 在少数页面上偶发打印乱码或竖条的问题。
+
 安装包目前未签名、未公证。macOS 可能会提示无法确认开发者，需要在系统设置里手动允许。
 
 ### 配置路由器地址和端口
@@ -266,6 +269,10 @@ By default, the installer creates:
 
 The package is currently unsigned and not notarized. macOS may require manual
 confirmation in System Settings before installation.
+
+Starting with v1.0.4, the build includes OpenPrinting's upstream `foo2xqx`
+JBIG `MX=0` fix for intermittently garbled or striped pages on the HP LaserJet
+Pro M1136.
 
 ### Configure Router Address And Port
 

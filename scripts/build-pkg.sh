@@ -7,7 +7,7 @@ SRC_DIR="$BUILD_DIR/src"
 PAYLOAD="$BUILD_DIR/pkgroot"
 PKG_SCRIPTS="$BUILD_DIR/pkg-scripts"
 DIST="$REPO_ROOT/dist"
-VERSION="${VERSION:-1.0.3}"
+VERSION="${VERSION:-1.0.4}"
 PKG_ID="${PKG_ID:-com.neil.hp1136xqx.usbprintserver}"
 FOO2ZJS_URL="${FOO2ZJS_URL:-https://deb.debian.org/debian/pool/main/f/foo2zjs/foo2zjs_20200505dfsg0.orig.tar.xz}"
 FOO2ZJS_TARBALL="$BUILD_DIR/foo2zjs.orig.tar.xz"
@@ -27,6 +27,7 @@ need pkgbuild
 need curl
 need tar
 need make
+need patch
 need otool
 need install_name_tool
 need codesign
@@ -54,6 +55,11 @@ mkdir -p "$SRC_DIR" "$PAYLOAD/usr/libexec/cups/filter" \
 
 curl -L "$FOO2ZJS_URL" -o "$FOO2ZJS_TARBALL"
 tar -xf "$FOO2ZJS_TARBALL" -C "$SRC_DIR"
+
+(
+  cd "$FOO2ZJS_DIR"
+  patch -p1 < "$REPO_ROOT/patches/foo2xqx-mx0.patch"
+)
 
 (
   cd "$FOO2ZJS_DIR"

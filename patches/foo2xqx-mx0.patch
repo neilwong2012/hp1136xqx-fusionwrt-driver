@@ -1,0 +1,28 @@
+From 99b779598b8976e5c22cf3ac80bfcbe6678c6dcf Mon Sep 17 00:00:00 2001
+From: Icenowy Zheng <uwu@icenowy.me>
+Date: Mon, 1 Jun 2026 16:27:00 +0800
+Subject: [PATCH] foo2xqx: set MX to 0
+
+The proprietary HPLIP encoder uses MX=0 for HP XQX printers.  MX=16 can
+produce intermittently garbled pages on the HP LaserJet Pro M1136 MFP.
+
+Upstream: https://github.com/OpenPrinting/foo2zjs/commit/99b779598b8976e5c22cf3ac80bfcbe6678c6dcf
+---
+ foo2xqx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/foo2xqx.c b/foo2xqx.c
+index 3dad68d..54aa51b 100644
+--- a/foo2xqx.c
++++ b/foo2xqx.c
+@@ -128,7 +128,7 @@ long JbgOptions[5] =
+     /* L0 */
+     128,
+     /* MX */
+-    16,
++    0,
+     /* MY */
+     0
+ };
+-- 
+2.50.1
